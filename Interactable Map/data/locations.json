@@ -11,6 +11,17 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
+    "id": "abandoned-excavation-site",
+    "name": "Abandoned Excavation Site",
+    "category": "Dungeon",
+    "x": 875,
+    "y": 558,
+    "description": "A Forgotten Dungeons addition in Goldenforst, with an entrance and exit integrated into the landscape. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/110"
+  },
+  {
     "id": "abandoned-farm",
     "name": "Abandoned Farm",
     "category": "Shack",
@@ -33,23 +44,23 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
-    "id": "abandoned-lighthouse",
-    "name": "Abandoned Lighthouse",
-    "category": "Lighthouse",
-    "x": 742,
-    "y": 532,
-    "description": "Abandoned Lighthouse: A lighthouse landmark. These coastal towers provide recognizable reference points when exploring the shoreline.",
-    "descriptionKind": "map-symbol-overview",
-    "positionAccuracy": "approximate",
-    "source": "https://map.enderal.sureai.net/"
-  },
-  {
     "id": "abandoned-hunting-cabin",
     "name": "Abandoned hunting Cabin",
     "category": "Shack",
     "x": 479,
     "y": 621,
     "description": "Abandoned hunting Cabin: A small building or cabin marked on the world map. This marker identifies the building rather than its interior rooms.",
+    "descriptionKind": "map-symbol-overview",
+    "positionAccuracy": "approximate",
+    "source": "https://map.enderal.sureai.net/"
+  },
+  {
+    "id": "abandoned-lighthouse",
+    "name": "Abandoned Lighthouse",
+    "category": "Lighthouse",
+    "x": 742,
+    "y": 532,
+    "description": "Abandoned Lighthouse: A lighthouse landmark. These coastal towers provide recognizable reference points when exploring the shoreline.",
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
@@ -94,17 +105,6 @@
     "x": 355,
     "y": 740,
     "description": "Ancient Circle of the Lost Ones: A standing-stone site marked on the world map. Look for a circle or grouping of stones when exploring this location.",
-    "descriptionKind": "map-symbol-overview",
-    "positionAccuracy": "approximate",
-    "source": "https://map.enderal.sureai.net/"
-  },
-  {
-    "id": "ark-s-last-watch",
-    "name": "Ark's Last Watch",
-    "category": "Pass",
-    "x": 857,
-    "y": 571,
-    "description": "Ark's Last Watch: A named passage through the landscape. This marker serves as a route landmark between surrounding areas.",
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
@@ -220,6 +220,17 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
+    "id": "ark-s-last-watch",
+    "name": "Ark's Last Watch",
+    "category": "Pass",
+    "x": 857,
+    "y": 571,
+    "description": "Ark's Last Watch: A named passage through the landscape. This marker serves as a route landmark between surrounding areas.",
+    "descriptionKind": "map-symbol-overview",
+    "positionAccuracy": "approximate",
+    "source": "https://map.enderal.sureai.net/"
+  },
+  {
     "id": "bandit-camp",
     "name": "Bandit Camp",
     "category": "Camp",
@@ -229,6 +240,17 @@
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
+  },
+  {
+    "id": "beach-house",
+    "name": "Beach House",
+    "category": "Player Home",
+    "x": 486,
+    "y": 802,
+    "description": "An abandoned house on the Sun Coast beach that can be explored and used as a player home. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/145"
   },
   {
     "id": "bear-cave",
@@ -561,6 +583,17 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
+    "id": "apothecarii-monastery",
+    "name": "Enderal Apothecarii Monastery",
+    "category": "Monastery",
+    "x": 280,
+    "y": 170,
+    "description": "The headquarters of the League of the Apothecarii, added in the northern Frostcliff Mountains. The mod restores this cut location. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/34"
+  },
+  {
     "id": "entrance-to-the-undercity",
     "name": "Entrance to the Undercity",
     "category": "Cave",
@@ -682,23 +715,23 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
-    "id": "fogville-s-sewer-exit",
-    "name": "Fogville's Sewer Exit",
-    "category": "Cave",
-    "x": 330,
-    "y": 615,
-    "description": "Fogville's Sewer Exit: An underground-area entrance marked on the world map. The marker identifies the entrance; interior passages are not represented here.",
-    "descriptionKind": "map-symbol-overview",
-    "positionAccuracy": "approximate",
-    "source": "https://map.enderal.sureai.net/"
-  },
-  {
     "id": "fogville-harbor",
     "name": "Fogville, Harbor",
     "category": "Docks",
     "x": 268,
     "y": 621,
     "description": "Fogville, Harbor: A harbor or landing-place marker. It identifies access to the shoreline and a place associated with boats or shipping.",
+    "descriptionKind": "map-symbol-overview",
+    "positionAccuracy": "approximate",
+    "source": "https://map.enderal.sureai.net/"
+  },
+  {
+    "id": "fogville-s-sewer-exit",
+    "name": "Fogville's Sewer Exit",
+    "category": "Cave",
+    "x": 330,
+    "y": 615,
+    "description": "Fogville's Sewer Exit: An underground-area entrance marked on the world map. The marker identifies the entrance; interior passages are not represented here.",
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
@@ -856,6 +889,17 @@
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
+  },
+  {
+    "id": "golden-mare-mill",
+    "name": "Golden Mare Mill",
+    "category": "Player Home",
+    "x": 466,
+    "y": 782,
+    "description": "A player home near the beachside shrine outside Riverville, associated with the quest “Secrets from the Can.” Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/142"
   },
   {
     "id": "goldenford-cliff",
@@ -1804,6 +1848,17 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
+    "id": "palm-cove",
+    "name": "Palm Cove",
+    "category": "Dungeon",
+    "x": 520,
+    "y": 801,
+    "description": "A Forgotten Dungeons addition that restores and expands a cut dungeon location. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/272"
+  },
+  {
     "id": "pathless-camp",
     "name": "Pathless' Camp",
     "category": "Camp",
@@ -1925,15 +1980,26 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
-    "id": "riverville-s-honey-farm",
-    "name": "Riverville's Honey Farm",
-    "category": "Farm",
-    "x": 525,
-    "y": 784,
-    "description": "Riverville's Honey Farm: A farm or rural-property marker. It identifies a named site associated with Enderal’s countryside.",
-    "descriptionKind": "map-symbol-overview",
+    "id": "riverville-catacombs",
+    "name": "Riverville Catacombs",
+    "category": "Dungeon",
+    "x": 465,
+    "y": 765,
+    "description": "A Forgotten Dungeons addition beneath the Riverville area, restoring a cut dungeon for exploration. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
     "positionAccuracy": "approximate",
-    "source": "https://map.enderal.sureai.net/"
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/80"
+  },
+  {
+    "id": "riverville-jail",
+    "name": "Riverville Jail",
+    "category": "Jail",
+    "x": 462,
+    "y": 771,
+    "description": "An expanded Riverville jail featuring additions such as a watchtower and a secret exit. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderal/mods/154"
   },
   {
     "id": "riverville-marek-s-farm",
@@ -1942,6 +2008,17 @@
     "x": 447,
     "y": 797,
     "description": "Riverville, Marek's Farm: A farm or rural-property marker. It identifies a named site associated with Enderal’s countryside.",
+    "descriptionKind": "map-symbol-overview",
+    "positionAccuracy": "approximate",
+    "source": "https://map.enderal.sureai.net/"
+  },
+  {
+    "id": "riverville-s-honey-farm",
+    "name": "Riverville's Honey Farm",
+    "category": "Farm",
+    "x": 525,
+    "y": 784,
+    "description": "Riverville's Honey Farm: A farm or rural-property marker. It identifies a named site associated with Enderal’s countryside.",
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
@@ -2044,6 +2121,17 @@
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
+  },
+  {
+    "id": "seaview-lodge",
+    "name": "Seaview Lodge",
+    "category": "Player Home",
+    "x": 744,
+    "y": 680,
+    "description": "A purchasable player home in a scenic coastal area near Ark, with crafting stations and staff. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/188"
   },
   {
     "id": "shadow-echo-mine",
@@ -2189,6 +2277,17 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
+    "id": "thalgard-monastery",
+    "name": "Thalgard Monastery",
+    "category": "Monastery",
+    "x": 960,
+    "y": 548,
+    "description": "A Forgotten Dungeons addition that restores the cut Thalgard Monastery location. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/133"
+  },
+  {
     "id": "thalgard-crematory",
     "name": "Thalgard, Crematory",
     "category": "Cave",
@@ -2233,6 +2332,17 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
+    "id": "the-old-noria",
+    "name": "The old Noria",
+    "category": "Mill",
+    "x": 1131,
+    "y": 743,
+    "description": "The old Noria: A mill or related worksite marked on the world map. These rural landmarks help identify routes between settlements.",
+    "descriptionKind": "map-symbol-overview",
+    "positionAccuracy": "approximate",
+    "source": "https://map.enderal.sureai.net/"
+  },
+  {
     "id": "the-sun-fire",
     "name": "The Sun Fire",
     "category": "Fort",
@@ -2250,17 +2360,6 @@
     "x": 747,
     "y": 675,
     "description": "The Watermill: A mill or related worksite marked on the world map. These rural landmarks help identify routes between settlements.",
-    "descriptionKind": "map-symbol-overview",
-    "positionAccuracy": "approximate",
-    "source": "https://map.enderal.sureai.net/"
-  },
-  {
-    "id": "the-old-noria",
-    "name": "The old Noria",
-    "category": "Mill",
-    "x": 1131,
-    "y": 743,
-    "description": "The old Noria: A mill or related worksite marked on the world map. These rural landmarks help identify routes between settlements.",
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
@@ -2376,6 +2475,17 @@
     "source": "https://map.enderal.sureai.net/"
   },
   {
+    "id": "wellwatch-manor",
+    "name": "Wellwatch Manor",
+    "category": "Player Home",
+    "x": 952,
+    "y": 680,
+    "description": "A purchasable player home at the Wellwatch outpost in Goldenforst, near the Wellwatch Myrad tower. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/151"
+  },
+  {
     "id": "western-cannon-wall",
     "name": "Western Cannon-Wall",
     "category": "Stronghold",
@@ -2385,6 +2495,17 @@
     "descriptionKind": "map-symbol-overview",
     "positionAccuracy": "approximate",
     "source": "https://map.enderal.sureai.net/"
+  },
+  {
+    "id": "white-hearth",
+    "name": "White Hearth",
+    "category": "Player Home",
+    "x": 692,
+    "y": 681,
+    "description": "A player home added near Ark. Marker placement is approximate and should be checked in-game.",
+    "descriptionKind": "modded-location",
+    "positionAccuracy": "approximate",
+    "source": "https://www.nexusmods.com/enderalspecialedition/mods/137"
   },
   {
     "id": "wild-mage-camp",
