@@ -5,3 +5,4 @@ The collection combines community-created mods with custom additions, including 
 
 As an ongoing portfolio project, Tides of Vyn provides opportunities to develop skills in mod configuration, compatibility troubleshooting, gameplay balancing, testing, and documentation. Its development emphasizes a cohesive player experience and performance-conscious visual choices, including 1K–2K textures without ENB. Individual contributions, third-party dependencies, and credits are documented throughout the project.
 
+Tides of Vyn link: https://www.nexusmods.com/games/enderalspecialedition/collections/dvfu0g
