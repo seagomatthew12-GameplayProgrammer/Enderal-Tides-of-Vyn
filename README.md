@@ -1,5 +1,7 @@
 # Tides of Vyn — Enderal Interactive Atlas
 
+[**Tides of Vyn modlist**](modlist.md) · Revision 25 · 325 mods · 347 files · [Installation guide](https://github.com/seagomatthew12-GameplayProgrammer/Enderal-Tides-of-Vyn/wiki/Installation)
+
 A responsive, offline-capable map built from the supplied Enderal paper map. Hover or focus a colored marker for its name and description. Click a marker or a search result to keep its details open. On touchscreens, tap a marker.
 
 ## Open the map
