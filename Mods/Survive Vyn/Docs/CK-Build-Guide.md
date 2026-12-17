@@ -143,7 +143,7 @@ Then create `SV_RegionLists` and add the 12 lists **in this order**. The order i
 ### `SV_MCMQuest`
 - Start Game Enabled, Run Once.
 - Add a Reference Alias **PlayerAlias** (Specific Reference `PlayerRef`) and attach `SKI_PlayerLoadGameAlias`.
-- Attach `SV_MCM`. Set `Core` to `SV_MainQuest` and `Berserk` to `SV_BerserkQuest`.
+- Attach `SV_MCM`. Set `Core` to `SV_MainQuest` and `Berserk` to `SV_BerserkQuest`. Type `SurviveVyn` into the `ModName` property.
 
 ## 8. Finish
 

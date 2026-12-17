@@ -181,8 +181,8 @@ Event OnUpdate()
 	endif
 
 	; Skip scripted scenes (controls locked) and death, unless we are the ones holding control.
-	bool scene = !Game.IsMovementControlsEnabled() && !Berserk.Active
-	if bEnabled && !scene && !PlayerRef.IsDead()
+	bool inScene = !Game.IsMovementControlsEnabled() && !Berserk.Active
+	if bEnabled && !inScene && !PlayerRef.IsDead()
 		Simulate(dtH, dtReal, false)
 	endif
 	RegisterForSingleUpdate(fTickSeconds)
