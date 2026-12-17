@@ -1,0 +1,540 @@
+{
+  "modName": "SurviveVyn",
+  "displayName": "Survive Vyn",
+  "minMcmVersion": 9,
+  "pages": [
+    {
+      "pageDisplayName": "Modules",
+      "cursorFillMode": "topToBottom",
+      "content": [
+        {
+          "type": "header",
+          "text": "Survive Vyn"
+        },
+        {
+          "id": "bEnabled:Modules",
+          "text": "Enable Survive Vyn",
+          "type": "toggle",
+          "help": "Master switch. Turn off to pause every system.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bNotifications:Modules",
+          "text": "Diary notifications",
+          "type": "toggle",
+          "help": "Short diary-style warnings when a stat gets better or worse.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "header",
+          "text": "Needs"
+        },
+        {
+          "id": "bStress:Modules",
+          "text": "Stress",
+          "type": "toggle",
+          "help": "Rises in combat, drains magicka, causes insanity at 100.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bSleep:Modules",
+          "text": "Sleep",
+          "type": "toggle",
+          "help": "Rest in beds, bedrolls, tents or chairs. Lack of sleep drains magicka.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bHunger:Modules",
+          "text": "Hunger",
+          "type": "toggle",
+          "help": "Eat food or ingredients. Hunger drains health.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bThirst:Modules",
+          "text": "Thirst",
+          "type": "toggle",
+          "help": "Drink. Thirst drains stamina and health.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bTemperature:Modules",
+          "text": "Temperature",
+          "type": "toggle",
+          "help": "Heat and cold by region, weather, time and water.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bOxygen:Modules",
+          "text": "Oxygen",
+          "type": "toggle",
+          "help": "Underwater, at very high altitude and in King's Mountain Pass.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bDiseases:Modules",
+          "text": "New diseases",
+          "type": "toggle",
+          "help": "River Rot, Brine Sickness, Frost Lung, Sun Fever, Fungal Bloom.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bRegional:Modules",
+          "text": "Regional debuffs",
+          "type": "toggle",
+          "help": "Region rules for Suncoast, Heartlands, Whisperwood and more.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bDeathTimers:Modules",
+          "text": "Death timers",
+          "type": "toggle",
+          "help": "Die after 3 days without drinking or 7 days without eating.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "id": "bBerserk:Modules",
+          "text": "Insanity and Lost One",
+          "type": "toggle",
+          "help": "Lose control and attack everything until death.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "header",
+          "text": "Tools"
+        },
+        {
+          "text": "Show my condition",
+          "type": "text",
+          "help": "Shows every survival stat.",
+          "action": {
+            "type": "CallFunction",
+            "function": "ShowCondition"
+          }
+        },
+        {
+          "text": "Emergency: give back control",
+          "type": "text",
+          "help": "Ends insanity or Lost One if something goes wrong.",
+          "action": {
+            "type": "CallFunction",
+            "function": "EmergencyRelease"
+          }
+        },
+        {
+          "text": "Reset all needs",
+          "type": "text",
+          "help": "Sets every need, radiation and toxin back to zero.",
+          "action": {
+            "type": "CallFunction",
+            "function": "ResetNeeds"
+          }
+        },
+        {
+          "text": "Prepare to uninstall",
+          "type": "text",
+          "help": "Removes every stat change, then disables the mod.",
+          "action": {
+            "type": "CallFunction",
+            "function": "Uninstall"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Rates",
+      "cursorFillMode": "topToBottom",
+      "content": [
+        {
+          "type": "header",
+          "text": "Per game hour"
+        },
+        {
+          "id": "fHungerPerHour:Rates",
+          "text": "Hunger gain",
+          "type": "slider",
+          "help": "Hunger points per game hour (100 = starving).",
+          "valueOptions": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fThirstPerHour:Rates",
+          "text": "Thirst gain",
+          "type": "slider",
+          "help": "Thirst points per game hour (x1.5 when hot).",
+          "valueOptions": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fFatiguePerHour:Rates",
+          "text": "Tiredness gain",
+          "type": "slider",
+          "help": "Tiredness points per game hour awake.",
+          "valueOptions": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fStressDecayPerHour:Rates",
+          "text": "Stress recovery",
+          "type": "slider",
+          "help": "Stress lost per game hour out of combat (x3 seated).",
+          "valueOptions": {
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fTempChangePerHour:Rates",
+          "text": "Body temperature change",
+          "type": "slider",
+          "help": "How fast body temperature follows the environment.",
+          "valueOptions": {
+            "min": 5,
+            "max": 120,
+            "step": 5,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "type": "header",
+          "text": "Real time"
+        },
+        {
+          "id": "fStressCombatPerSec:Rates",
+          "text": "Stress in combat",
+          "type": "slider",
+          "help": "Stress per real second of combat.",
+          "valueOptions": {
+            "min": 0,
+            "max": 2,
+            "step": 0.05,
+            "formatString": "{2}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "type": "header",
+          "text": "Penalties"
+        },
+        {
+          "id": "fDrainMult:Rates",
+          "text": "Damage multiplier",
+          "type": "slider",
+          "help": "Scales every health, stamina and magicka drain.",
+          "valueOptions": {
+            "min": 0,
+            "max": 3,
+            "step": 0.1,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Survival",
+      "cursorFillMode": "topToBottom",
+      "content": [
+        {
+          "type": "header",
+          "text": "Death timers (game days)"
+        },
+        {
+          "id": "fDehydrateDays:Survival",
+          "text": "Days without drinking",
+          "type": "slider",
+          "help": "Death after this many days without a drink.",
+          "valueOptions": {
+            "min": 1,
+            "max": 14,
+            "step": 0.5,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fStarveDays:Survival",
+          "text": "Days without eating",
+          "type": "slider",
+          "help": "Death after this many days without food.",
+          "valueOptions": {
+            "min": 1,
+            "max": 30,
+            "step": 0.5,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "type": "header",
+          "text": "Water"
+        },
+        {
+          "id": "fSaltDeathChance:Survival",
+          "text": "Salt water death chance %",
+          "type": "slider",
+          "help": "Chance to die when drinking raw salt water.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}%",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fDirtyDiseaseChance:Survival",
+          "text": "Dirty water disease chance %",
+          "type": "slider",
+          "help": "Chance of River Rot from dirty water.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}%",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fExtremeDiseaseChance:Survival",
+          "text": "Extreme weather disease %",
+          "type": "slider",
+          "help": "Hourly chance of Frost Lung or Sun Fever at extreme temperature.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}%",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "type": "header",
+          "text": "Oxygen"
+        },
+        {
+          "id": "fUnderwaterSeconds:Oxygen",
+          "text": "Underwater air (seconds)",
+          "type": "slider",
+          "help": "Real seconds of air underwater.",
+          "valueOptions": {
+            "min": 10,
+            "max": 300,
+            "step": 5,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fHighAltitudeZ:Oxygen",
+          "text": "High altitude height",
+          "type": "slider",
+          "help": "World height where the air gets thin.",
+          "valueOptions": {
+            "min": 5000,
+            "max": 60000,
+            "step": 500,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fAltitudeDrainPerHour:Oxygen",
+          "text": "Altitude oxygen loss",
+          "type": "slider",
+          "help": "Oxygen lost per game hour at high altitude.",
+          "valueOptions": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fKingsPassDrainPerHour:Oxygen",
+          "text": "King's Mountain Pass oxygen loss",
+          "type": "slider",
+          "help": "Oxygen lost per game hour in the pass. 0 oxygen there is instant death.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Regions",
+      "cursorFillMode": "topToBottom",
+      "content": [
+        {
+          "type": "header",
+          "text": "Regional debuffs"
+        },
+        {
+          "id": "fSuncoastStaminaPenalty:Regions",
+          "text": "Suncoast endurance loss",
+          "type": "slider",
+          "help": "Stamina removed while in Suncoast.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fFungalChance:Regions",
+          "text": "Whisperwood Fungal Bloom %",
+          "type": "slider",
+          "help": "Chance of Fungal Bloom on entering Whisperwood.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}%",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fDarkValleyChance:Regions",
+          "text": "Dark Valley Lost One %",
+          "type": "slider",
+          "help": "Chance to become a Lost One on entering the Dark Valley.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}%",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fCrystalMinutes:Regions",
+          "text": "Crystal Forest interval (real minutes)",
+          "type": "slider",
+          "help": "Real minutes in the Crystal Forest per arcane fever increase.",
+          "valueOptions": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fCrystalFever:Regions",
+          "text": "Crystal Forest arcane fever",
+          "type": "slider",
+          "help": "Arcane fever added each interval.",
+          "valueOptions": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fRadsPerHour:Regions",
+          "text": "Thalgard radiation per hour",
+          "type": "slider",
+          "help": "Rads per game hour outdoors in Thalgard (1000 = death).",
+          "valueOptions": {
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fToxinPerHour:Regions",
+          "text": "Powder Desert toxin per hour",
+          "type": "slider",
+          "help": "Toxin per game hour outdoors in the Powder Desert.",
+          "valueOptions": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fSeaLevelZ:Regions",
+          "text": "Sea level height",
+          "type": "slider",
+          "help": "World height of the sea, used to tell sea water from rivers.",
+          "valueOptions": {
+            "min": -20000,
+            "max": 20000,
+            "step": 100,
+            "formatString": "{0}",
+            "sourceType": "ModSettingFloat"
+          }
+        },
+        {
+          "id": "fBerserkDrainPerSec:Regions",
+          "text": "Lost control health drain",
+          "type": "slider",
+          "help": "Health lost per second while insane with nothing to fight.",
+          "valueOptions": {
+            "min": 0,
+            "max": 20,
+            "step": 0.5,
+            "formatString": "{1}",
+            "sourceType": "ModSettingFloat"
+          }
+        }
+      ]
+    }
+  ]
+}
