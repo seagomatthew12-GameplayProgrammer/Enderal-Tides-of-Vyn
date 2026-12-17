@@ -1,0 +1,11 @@
+# Large binary assets are distributed on Nexus, not stored in git.
+meshes/
+textures/
+sound/
+music/
+*.bsa
+*.ba2
+# Mod manager and tool leftovers
+*.bak
+*.tmp
+meta.ini
