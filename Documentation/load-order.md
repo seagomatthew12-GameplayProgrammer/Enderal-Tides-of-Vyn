@@ -61,8 +61,8 @@ Tick each item only after it passes on the tested setup below. Record the result
 - [ ] Enderal SE 2.1.4.4 launches to the main menu through the SKSE loader.
 - [ ] SKSE loads without errors (check `skse64.log` in `Documents\My Games\Enderal Special Edition\SKSE`).
 - [ ] Address Library and other SKSE plugins load for the tested runtime (no version warnings at startup).
-- [ ] No enabled plugin reports a missing master in Vortex or LOOT.
-- [ ] LOOT sorting was run and every remaining warning has been reviewed.
+- [ ] No enabled plugin reports a missing master in Vortex.
+- [ ] Plugins were sorted (Vortex or LOOT) and every remaining warning has been reviewed.
 - [ ] Vortex shows no unresolved file conflicts.
 
 **Gameplay test route**
@@ -97,15 +97,15 @@ Fill this in for each published release so users can reproduce the setup. Values
 | SKSE version | 2.3.1 |
 | Address Library | All in One (1.7.104.0) v13 |
 | Mod manager | Vortex 2.12.0 |
-| Plugin sorting | LOOT *(version to be confirmed)* |
-| Active plugins | 273 active, 5 inactive (see [`plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt)) |
+| Plugin sorting | Vortex (LOOT not used) |
+| Active plugins | 278, all active (see [`plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt)) |
 | Test date | December 15, 2026 |
 | Tested by | Matthew Seago |
 | Notes | *To be completed* |
 
 ### Verified plugin order
 
-The tested plugin order for this release is [`tested/plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt). It is the `plugins.txt` that Vortex generated for the Revision 25 install. Lines that start with `*` are active plugins. The Creation Club masters and `_ResourcePack.esl` at the end are listed but not enabled by Vortex.
+The tested plugin order for this release is [`tested/plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt). It is the `plugins.txt` that Vortex generated for the Revision 25 install. Lines that start with `*` are active plugins. Vortex's `loadorder.txt` from the same install has the same order, with the five base game masters (`Skyrim.esm`, `Update.esm`, `Dawnguard.esm`, `HearthFires.esm`, `Dragonborn.esm`) at the top.
 
 To export it again for a later release:
 
