@@ -98,16 +98,16 @@ Fill this in for each published release so users can reproduce the setup. Values
 | Address Library | All in One (1.7.104.0) v13 |
 | Mod manager | Vortex 2.12.0 |
 | Plugin sorting | LOOT *(version to be confirmed)* |
-| Active plugins | *To be confirmed* (see `plugins.txt` below) |
+| Active plugins | 273 active, 5 inactive (see [`plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt)) |
 | Test date | December 15, 2026 |
 | Tested by | Matthew Seago |
 | Notes | *To be completed* |
 
 ### Verified plugin order
 
-The tested `plugins.txt` for this release belongs in [`Documentation/tested/`](tested/). Until it is added, follow the installation order above and sort plugins with LOOT.
+The tested plugin order for this release is [`tested/plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt). It is the `plugins.txt` that Vortex generated for the Revision 25 install. Lines that start with `*` are active plugins. The Creation Club masters and `_ResourcePack.esl` at the end are listed but not enabled by Vortex.
 
-To export it from your setup:
+To export it again for a later release:
 
 1. Deploy mods in Vortex and close the game.
 2. Open `%LOCALAPPDATA%\Enderal Special Edition\` (paste it into the File Explorer address bar).
