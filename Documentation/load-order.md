@@ -93,14 +93,14 @@ Fill this in for each published release so users can reproduce the setup. Values
 | Tides of Vyn release | Nexus collection [Revision 25](https://www.nexusmods.com/games/enderalspecialedition/collections/dvfu0g/revisions/25/mods) (December 15, 2026), 325 mods and 347 selected files |
 | Enderal SE version | 2.1.4.4 |
 | Game runtime | 1.7.104.0 (as listed on the Nexus collection) |
-| Game store | *To be confirmed* (Steam or GOG) |
-| SKSE version | *To be confirmed* |
+| Game store | Steam (build ID 1794536281) |
+| SKSE version | 2.3.1 |
 | Address Library | All in One (1.7.104.0) v13 |
-| Mod manager | Vortex *(version to be confirmed)* |
+| Mod manager | Vortex 2.12.0 |
 | Plugin sorting | LOOT *(version to be confirmed)* |
 | Active plugins | *To be confirmed* (see `plugins.txt` below) |
-| Test date | *To be confirmed* |
-| Tested by | *To be confirmed* |
+| Test date | December 15, 2026 |
+| Tested by | Matthew Seago |
 | Notes | *To be completed* |
 
 ### Verified plugin order
