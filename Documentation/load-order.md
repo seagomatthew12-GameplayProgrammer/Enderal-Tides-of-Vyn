@@ -54,26 +54,63 @@ For a readable Vortex mod list, use separators like these:
 
 ## Release checklist
 
-- [ ] Enderal SE launches to the main menu.
-- [ ] No enabled plugin reports a missing master.
+Tick each item only after it passes on the tested setup below. Record the result for every published release.
+
+**Startup and plugins**
+
+- [ ] Enderal SE 2.1.4.4 launches to the main menu through the SKSE loader.
+- [ ] SKSE loads without errors (check `skse64.log` in `Documents\My Games\Enderal Special Edition\SKSE`).
+- [ ] Address Library and other SKSE plugins load for the tested runtime (no version warnings at startup).
+- [ ] No enabled plugin reports a missing master in Vortex or LOOT.
+- [ ] LOOT sorting was run and every remaining warning has been reviewed.
+- [ ] Vortex shows no unresolved file conflicts.
+
+**Gameplay test route**
+
+- [ ] A new game reaches the end of the opening sequence without a crash.
 - [ ] The selected tree replacer is active and does not block the opening route.
 - [ ] Tropical creatures appear in their intended habitat areas.
 - [ ] Pirate outfit and weapon distributions use their required source mods.
 - [ ] Coastal notice-board quests appear and their targets can be reached.
 - [ ] Collectibles can be gathered in the tested areas.
 - [ ] No startup crash or severe camera issue occurs in the test route.
-- [ ] The exact tested mod versions and game runtime are recorded below.
+- [ ] Saving and reloading a save from the test route works.
+
+**Release records**
+
+- [ ] The tested setup table below is complete.
+- [ ] The tested `plugins.txt` is saved in [`Documentation/tested/`](tested/) and linked below.
+- [ ] The Nexus collection revision matches the one recorded below.
 
 ## Tested setup
 
-Fill this in for each published release so users can reproduce the setup.
+Fill this in for each published release so users can reproduce the setup. Values marked *To be confirmed* have not yet been verified in a test run.
+
+### Enderal SE 2.1.4.4
 
 | Field | Tested value |
 | --- | --- |
-| Tides of Vyn release | To be completed |
-| Enderal SE version / runtime | To be completed |
-| Mod manager | Vortex |
-| Test date | To be completed |
-| Notes | To be completed |
+| Tides of Vyn release | Nexus collection [Revision 25](https://www.nexusmods.com/games/enderalspecialedition/collections/dvfu0g/revisions/25/mods) (December 15, 2026), 325 mods and 347 selected files |
+| Enderal SE version | 2.1.4.4 |
+| Game runtime | 1.7.104.0 (as listed on the Nexus collection) |
+| Game store | *To be confirmed* (Steam or GOG) |
+| SKSE version | *To be confirmed* |
+| Address Library | All in One (1.7.104.0) v13 |
+| Mod manager | Vortex *(version to be confirmed)* |
+| Plugin sorting | LOOT *(version to be confirmed)* |
+| Active plugins | *To be confirmed* (see `plugins.txt` below) |
+| Test date | *To be confirmed* |
+| Tested by | *To be confirmed* |
+| Notes | *To be completed* |
 
-If your collection includes a complete `plugins.txt` or Vortex export, add it as a separate file and link it here. That lets this guide distinguish a verified plugin order from the general installation sequence above.
+### Verified plugin order
+
+The tested `plugins.txt` for this release belongs in [`Documentation/tested/`](tested/). Until it is added, follow the installation order above and sort plugins with LOOT.
+
+To export it from your setup:
+
+1. Deploy mods in Vortex and close the game.
+2. Open `%LOCALAPPDATA%\Enderal Special Edition\` (paste it into the File Explorer address bar).
+3. Copy `plugins.txt` and save it as `Documentation/tested/plugins-2.1.4.4-rev25.txt`. Lines that start with `*` are active plugins.
+
+Once that file is present, it is the verified plugin order for this release, and the installation sequence above remains the general guide.
