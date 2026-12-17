@@ -98,7 +98,7 @@ Fill this in for each published release so users can reproduce the setup. Values
 | Address Library | All in One (1.7.104.0) v13 |
 | Mod manager | Vortex 2.12.0 |
 | Plugin sorting | Vortex (LOOT not used) |
-| Active plugins | 278, all active (see [`plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt)) |
+| Active plugins | 283 in Vortex: the 5 base game masters, which the game always loads and `plugins.txt` leaves out, plus the 278 listed (see [`plugins-2.1.4.4-rev25.txt`](tested/plugins-2.1.4.4-rev25.txt)) |
 | Test date | December 15, 2026 |
 | Tested by | Matthew Seago |
 | Notes | *To be completed* |
