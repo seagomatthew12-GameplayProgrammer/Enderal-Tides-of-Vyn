@@ -83,7 +83,7 @@ All of these except the base game are already in the Tides of Vyn mod list.
 ## Compatibility
 
 - **SunHelm Survival** (and the SunHelm Enderal patch) also does hunger, thirst, sleep and cold. Running both doubles every need. Turn off SunHelm's needs in its MCM, or turn off the matching Survive Vyn modules.
-- Region detection uses Locations, so mods that add new Locations inside a region need those Locations added to the region list (see the CK guide).
+- Regions use Enderal's own region borders, built into the plugin. Mods that add or move regions are not picked up until the plugin is rebuilt.
 - Survive Vyn changes no vanilla or Enderal records. It only adds new ones.
 
 ## Installing with Vortex

@@ -2,14 +2,19 @@ Scriptname SV_Regions extends Quest
 {Survive Vyn - regional debuffs and environment.
 Attach to SV_MainQuest next to SV_Core. Has no OnUpdate of its own: SV_Core calls Tick().
 
-Region ids (index in SV_RegionLists is id - 1):
+Regions use Enderal's own region borders. SVGen writes SV_RegionData.psc from the
+Region records in Enderal's masters. Each shape is a polygon in one worldspace, and the
+player's X/Y is tested against them, so a region works across the whole map and not only
+in named towns.
+
+Region ids:
  1 Suncoast        humid heat, stamina (endurance) lowered while in the region
- 2 Ark             none
+ 2 Ark             no debuffs; its city districts and Vorland shapes feed water and temperature
  3 Heartlands      rain/thunderstorms cut visibility and wash Dirt and Blood off
  4 Whisperwood     Fungal Bloom disease (-50 health, stamina, magicka until cured)
  5 Dark Valley     40% chance on entry to become a Lost One (no control until death)
  6 Frostcliff      dramatic cold
- 7 Crystal Forest  arcane fever rises every 30 real minutes spent here
+ 7 Crystal Forest  arcane fever rises every N real minutes spent here
  8 Farmers Coast   none
  9 Goldenforst     none
 10 Thalgard        radiation that lowers max health, purge with SV_RadPurge
@@ -20,10 +25,9 @@ Actor Property PlayerRef Auto
 SV_Core Property Core Auto
 SV_Berserk Property Berserk Auto
 
-FormList Property SV_RegionLists Auto        ; 12 FormLists of Locations, in region-id order
-FormList Property SV_SaltWaterLocations Auto ; Locations whose open water is the sea
-FormList Property SV_CleanWaterSources Auto  ; base objects (wells, springs, pumps) that mark clean water
+FormList Property SV_Worldspaces Auto        ; worldspaces used by SV_RegionData, in index order
 FormList Property SV_HeatSources Auto        ; base objects (campfires, forges, braziers, hearths)
+FormList Property SV_CleanWaterSources Auto  ; base objects (wells, springs, pumps) that mark clean water
 FormList Property SV_DirtAndBloodSpells Auto ; Dirt and Blood dirt/blood spells that rain washes off
 
 Spell Property SV_DiseaseFungalBloom Auto
@@ -52,6 +56,7 @@ bool NauseaOn = false
 float NauseaStrength = 0.0
 int LastRadStage = 0
 int LastToxinStage = 0
+int OutsideTicks = 0
 
 Function LoadSettings()
 	string m = Core.ModName
@@ -168,28 +173,56 @@ Function OnRegionChanged(int aiOld, int aiNew)
 	endif
 EndFunction
 
+; Finds the region from the player's position. Indoors the last known region is kept.
+; Outside every shape the last region is kept for 3 ticks (about 15 real seconds), so a
+; thin gap between two shapes does not reroll the Dark Valley chance when you cross it.
 int Function DetectRegion()
-	Location loc = PlayerRef.GetCurrentLocation()
-	if !loc || !SV_RegionLists
-		return CurrentRegion ; unnamed wilderness: keep the last known region
+	if PlayerRef.IsInInterior()
+		return CurrentRegion
 	endif
+	WorldSpace ws = PlayerRef.GetWorldSpace()
+	if !ws
+		return CurrentRegion
+	endif
+	Form wsForm = ws
+	float px = PlayerRef.GetPositionX()
+	float py = PlayerRef.GetPositionY()
+	int n = SV_RegionData.ShapeCount()
 	int i = 0
-	int n = SV_RegionLists.GetSize()
 	while i < n
-		FormList regionList = SV_RegionLists.GetAt(i) as FormList
-		if regionList
-			int j = regionList.GetSize()
-			while j > 0
-				j -= 1
-				Location regionLoc = regionList.GetAt(j) as Location
-				if regionLoc && (loc == regionLoc || loc.IsChild(regionLoc))
-					return i + 1
-				endif
-			endwhile
+		Form shapeWorld = SV_Worldspaces.GetAt(SV_RegionData.ShapeWorld(i))
+		if shapeWorld == wsForm && PointInShape(i, px, py)
+			OutsideTicks = 0
+			return SV_RegionData.ShapeRegion(i)
 		endif
 		i += 1
 	endwhile
-	return 0
+	OutsideTicks += 1
+	if OutsideTicks >= 3
+		return 0
+	endif
+	return CurrentRegion
+EndFunction
+
+; Even-odd (ray casting) test of X/Y against the polygon of one shape.
+bool Function PointInShape(int aiShape, float afX, float afY)
+	float[] xs = SV_RegionData.ShapeX(aiShape)
+	float[] ys = SV_RegionData.ShapeY(aiShape)
+	int n = xs.Length
+	bool inside = false
+	int j = n - 1
+	int k = 0
+	while k < n
+		if (ys[k] > afY) != (ys[j] > afY)
+			float xCross = (xs[j] - xs[k]) * (afY - ys[k]) / (ys[j] - ys[k]) + xs[k]
+			if afX < xCross
+				inside = !inside
+			endif
+		endif
+		j = k
+		k += 1
+	endwhile
+	return inside
 EndFunction
 
 ; ================================================================ temperature and water
@@ -282,18 +315,7 @@ int Function GetWaterType()
 	if SV_CleanWaterSources && Game.FindClosestReferenceOfAnyTypeInListFromRef(SV_CleanWaterSources, PlayerRef, 400.0)
 		return 0
 	endif
-	Location loc = PlayerRef.GetCurrentLocation()
-	if loc && SV_SaltWaterLocations
-		int j = SV_SaltWaterLocations.GetSize()
-		while j > 0
-			j -= 1
-			Location saltLoc = SV_SaltWaterLocations.GetAt(j) as Location
-			if saltLoc && (loc == saltLoc || loc.IsChild(saltLoc))
-				return 2
-			endif
-		endwhile
-	endif
-	; open water at sea level on a coastal region is the sea
+	; open water at sea level in the coastal regions (Suncoast, Ark, Farmers Coast) is the sea
 	bool coastal = CurrentRegion == 1 || CurrentRegion == 8 || CurrentRegion == 2
 	if coastal && !PlayerRef.IsInInterior() && PlayerRef.GetPositionZ() <= fSeaLevelZ + 200.0
 		return 2

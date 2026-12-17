@@ -11,7 +11,7 @@ This guide creates `SurviveVyn.esp` and compiles the scripts. Use the Creation K
    - powerofthree's Papyrus Extender sources (`PO3_SKSEFunctions.psc`, from the mod's optional source file)
    - MCM Helper sources (`MCM.psc`, `MCM_ConfigBase.psc`) and SkyUI SDK sources (`SKI_ConfigBase.psc`, `SKI_PlayerLoadGameAlias.psc`)
 3. Copy `Data/Source/Scripts/SV_*.psc` from this folder into the game's `Data/Source/Scripts`.
-4. Compile in this order (Gameplay > Papyrus Script Manager, or the command-line compiler): `SV_Notify`, `SV_Core`, `SV_Regions`, `SV_Berserk`, `SV_PlayerAlias`, `SV_FillWaterEffect`, `SV_ConditionEffect`, `SV_MCM`. The scripts reference each other, so compile errors about a missing `SV_` type usually just mean one is not compiled yet.
+4. Compile in this order (Gameplay > Papyrus Script Manager, or the command-line compiler): `SV_RegionData` (generated, see Regions below), `SV_Notify`, `SV_Core`, `SV_Regions`, `SV_Berserk`, `SV_PlayerAlias`, `SV_FillWaterEffect`, `SV_ConditionEffect`, `SV_MCM`. The scripts reference each other, so compile errors about a missing `SV_` type usually just mean one is not compiled yet.
 5. Load `Skyrim.esm`, `Update.esm` and `Enderal - Forgotten Stories.esm` as masters and set no active file yet. Save as `SurviveVyn.esp` when you first save.
 
 ## 1. Items
@@ -93,28 +93,12 @@ Workbench keyword **CraftingCookpot** (used by cooking pots, cooking spits and C
 | `SV_BottledDrinks` | Non-alcoholic drinks that should give back an empty bottle |
 | `SV_CleanWaterSources` | Base objects that mark clean water: wells, springs, pumps, fountains |
 | `SV_HeatSources` | Base objects that warm you: campfires, cooking spits, forges, braziers, hearth fires, Campfire mod fires |
-| `SV_SaltWaterLocations` | Locations whose water is the sea (coastal Locations in Suncoast, Farmers Coast, Ark harbour) |
 | `SV_DirtAndBloodSpells` | The Dirt and Blood dirt and blood spells (open Dirt and Blood in xEdit and add every "dirty" and "bloody" stage spell). Leave empty if you do not use Dirt and Blood. |
 
-### Regions
-Create 12 form lists, one per region, and fill each one with that region's Location records from `Enderal - Forgotten Stories.esm` (the parent region Location is enough when the towns and dungeons are its children; otherwise add each Location). In the Creation Kit, the Location records are under WorldData > Location.
+### Regions (generated, no Location lists)
+Region borders are not made by hand. SVGen writes `Data/Source/Scripts/SV_RegionData.psc` from Enderal's own Region records. It holds the region shapes (polygons in world units), each with its region id and worldspace. Compile it first. The generator also creates the FormList `SV_Worldspaces` with the worldspaces those shapes use, and fills the `SV_Worldspaces` property of `SV_Regions` with it.
 
-| Order | Form List | Region |
-| --- | --- | --- |
-| 1 | `SV_Region01_Suncoast` | Suncoast |
-| 2 | `SV_Region02_Ark` | Ark |
-| 3 | `SV_Region03_Heartlands` | Heartlands |
-| 4 | `SV_Region04_Whisperwood` | Whisperwood |
-| 5 | `SV_Region05_DarkValley` | Dark Valley |
-| 6 | `SV_Region06_Frostcliff` | Frostcliff Mountains |
-| 7 | `SV_Region07_CrystalForest` | Crystal Forest |
-| 8 | `SV_Region08_FarmersCoast` | Farmers Coast |
-| 9 | `SV_Region09_Goldenforst` | Goldenforst |
-| 10 | `SV_Region10_Thalgard` | Thalgard |
-| 11 | `SV_Region11_PowderDesert` | Powder Desert |
-| 12 | `SV_Region12_KingsMountainPass` | King's Mountain Pass |
-
-Then create `SV_RegionLists` and add the 12 lists **in this order**. The order is the region id the scripts use, so it matters. Form lists keep the order you add items in; check it in xEdit if unsure.
+Do not rebuild the region lists by hand. If you change region data, rerun SVGen.
 
 ## 6. Image space modifiers
 
@@ -134,7 +118,7 @@ Then create `SV_RegionLists` and add the 12 lists **in this order**. The order i
 - Quest Aliases: add a Reference Alias named **Player**, Fill Type **Specific Reference**, Cell any, Ref `PlayerRef`. Attach `SV_PlayerAlias` and fill `Core` with `SV_MainQuest`.
 - Scripts tab: attach `SV_Core` **and** `SV_Regions`.
   - `SV_Core`: Auto-Fill All, then set `Regions` to `SV_MainQuest` and `Berserk` to `SV_BerserkQuest`.
-  - `SV_Regions`: Auto-Fill All, then set `Core` to `SV_MainQuest` and `Berserk` to `SV_BerserkQuest`.
+  - `SV_Regions`: Auto-Fill All, then set `Core` to `SV_MainQuest`, `Berserk` to `SV_BerserkQuest`, and `SV_Worldspaces` to the FormList of that name.
 
 ### `SV_BerserkQuest`
 - Start Game Enabled, Run Once.
