@@ -23,6 +23,7 @@
   let scale=1, minScale=.2, x=0, y=0, selected=null, hover=null, drag=null;
   const markers = new Map();
   if (!Array.isArray(locations) || !locations.length) { $('map-error').hidden=false; $('map-error').textContent='Location data could not load. Keep data/locations.js beside the other project files.'; return; }
+  $('data-note').textContent=`${locations.length} locations · Approximate paper-map positions`;
   const element = (tag, text, className) => {const el=document.createElement(tag); if(text) el.textContent=text; if(className) el.className=className; return el;};
   function draw() {
     const w=map.clientWidth,h=map.clientHeight;

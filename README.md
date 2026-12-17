@@ -1,5 +1,7 @@
 Tides of Vyn
 
+**[Open the interactive map of Enderal](https://seagomatthew12-gameplayprogrammer.github.io/Enderal-Tides-of-Vyn/Interactable%20Map/)** · [Wiki](https://github.com/seagomatthew12-GameplayProgrammer/Enderal-Tides-of-Vyn/wiki) · [Mod list](Documentation/modlist.md)
+
 Tides of Vyn is a large-scale tropical fantasy and pirate-themed modding project for Enderal: Forgotten Stories (Special Edition). The project aims to transform the world of Vyn into an immersive maritime adventure filled with lush tropical forests, dangerous coastal wildlife, pirate-inspired equipment, and challenging survival mechanics. Built around exploration, atmospheric worldbuilding, and immersive gameplay, Tides of Vyn preserves Enderal’s original narrative while introducing a distinct visual and gameplay identity.
 
 The project combines carefully selected community-created modifications with custom-developed mods designed specifically for Tides of Vyn. These additions include tropical tree replacements, regional creature distribution, pirate-themed NPC outfits, randomized loot, coastal bounty quests, and environmental enhancements. Development involves working with technologies such as Spell Perk Item Distributor (SPID), Base Object Swapper (BOS), FOMOD installers, and custom plugin configurations, with an emphasis on compatibility, gameplay balance, performance optimization, and stability.
